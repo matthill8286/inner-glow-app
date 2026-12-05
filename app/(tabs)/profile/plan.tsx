@@ -28,10 +28,9 @@ import { supabase } from '@/supabase/supabase';
 
 const BENEFITS = ['benefit1', 'benefit2', 'benefit3', 'benefit4'] as const;
 
-/** App Store prices on iOS: the yearly plan per month, and each plan's own price. Null elsewhere. */
+/** App Store prices on iOS: each plan's billed price. Empty elsewhere. */
 function useStorePrices() {
   const [prices, setPrices] = useState<{
-    yearlyPerMonth?: string;
     yearly?: string;
     monthly?: string;
   }>({});
@@ -48,7 +47,6 @@ function useStorePrices() {
       const monthly = packages.find((p) => p.identifier === PLAN_TO_PACKAGE.monthly)?.product;
       if (live)
         setPrices({
-          yearlyPerMonth: yearly?.pricePerMonthString ?? undefined,
           yearly: yearly?.priceString,
           monthly: monthly?.priceString,
         });
@@ -366,9 +364,9 @@ export default function MyPlan() {
             </View>
           ))}
         </View>
-        {prices.yearlyPerMonth && (
+        {prices.yearly && prices.monthly && (
           <Text style={[Type.captionM, { color: palette.textMuted }]}>
-            {t('me.plan.fromPrice', { price: prices.yearlyPerMonth })}
+            {t('me.plan.fromPrice', { yearly: prices.yearly, monthly: prices.monthly })}
           </Text>
         )}
         <AppButton

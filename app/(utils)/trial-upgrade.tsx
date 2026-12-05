@@ -40,7 +40,7 @@ import { alreadyOwnsPlan } from '@/lib/subscription-state';
 import { supabase } from '@/supabase/supabase';
 
 // Web and Android sell through Stripe at these prices; iOS shows the App Store's own prices.
-const STRIPE_PRICES = { yearly: '€59.99', yearlyPerMonth: '€4.99', monthly: '€9.99', saving: 50 };
+const STRIPE_PRICES = { yearly: '€59.99', monthly: '€9.99', saving: 50 };
 const DEFAULT_TRIAL_DAYS = 7;
 
 /**
@@ -120,7 +120,6 @@ export default function TrialUpgrade() {
   const prices = useNativeIAP
     ? {
         yearly: yearlyProduct?.priceString ?? unavailable,
-        yearlyPerMonth: yearlyProduct?.pricePerMonthString ?? unavailable,
         monthly: monthlyProduct?.priceString ?? unavailable,
         saving: savingPercent(yearlyProduct?.price, monthlyProduct?.price),
       }
@@ -267,7 +266,7 @@ export default function TrialUpgrade() {
           yearly: {
             name: t('paywall.yearly'),
             sub: t(copy.yearlySub.key, copy.yearlySub.params),
-            price: t('paywall.perMonth', { price: prices.yearlyPerMonth }),
+            price: t('paywall.perYear', { price: prices.yearly }),
             badge: prices.saving ? t('paywall.save', { percent: prices.saving }) : null,
           },
           monthly: {
