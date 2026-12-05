@@ -1,3 +1,30 @@
+## Rejection of 5 December 2026, Build 40
+
+App Review rejected Build 40 (version 1.1) on an iPhone 17 Pro Max and an iPad Air 11-inch (M3) under three guidelines. The next build answers all three.
+
+- Guideline 4 (Design), crowded layout on iPad: the app is now iPhone-only (`supportsTablet: false`). On iPad it runs in iPhone compatibility mode, so every screen keeps the phone layout it was designed for. The app has never been released, so iPad support can still be removed.
+- Guideline 3.1.2(c), calculated monthly price shown more clearly than the billed amount: each plan card now shows the billed amount, such as "€59.99/year" and "€9.99/month", as its largest price. The per-month figure for the yearly plan is gone from the paywall, the Glow AI free-limit screen and the Plan screen. Paywall titles no longer lead with the free trial; the trial appears only in the smaller subtitle, plan line and button.
+- Guideline 5.1.1(iv), microphone primer: the button now reads "Continue" and always goes on to the iOS permission prompt. The "Not now" button is gone. The Apple Health primer follows the same pattern.
+
+### Reply to App Review
+
+Hello App Review Team,
+
+Thank you for the detailed review of Build 40. We have addressed each issue in the new build.
+
+Guideline 4: The app is now designed for iPhone only. On iPad it runs in iPhone compatibility mode, so the layout matches the iPhone layout that the screens were designed for.
+
+Guideline 3.1.2(c): Each subscription option now shows its billed amount, for example the yearly price per year and the monthly price per month, as the largest and most prominent price. We removed the calculated monthly price for the yearly plan, and free-trial information now appears in a smaller, subordinate position.
+
+Guideline 5.1.1(iv): The explanation shown before the microphone request now has a single "Continue" button, which always leads to the system permission request. There is no longer an option to dismiss or delay it. The Apple Health explanation works the same way.
+
+Please let us know if you see anything further.
+
+Regards,
+Matthew Hill
+
+---
+
 ## Latest submission: 27 November 2026, Build 40
 
 Build 40 (binary 1.0.0) replaces Build 38 for iOS version 1.1. It answers the rejection of 25 November 2026 under Guideline 2.1(a), where the reviewer received an error message on login on an iPad Air 11-inch (M3).

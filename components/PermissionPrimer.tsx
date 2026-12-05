@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
+import { Modal, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { palette } from '@/constants/theme';
@@ -16,8 +16,8 @@ const LOOK: Record<PrimerKind, { icon: 'line/mic' | 'line/health'; points: reado
 
 /**
  * Permission primers: Talk instead of typing (`6801:6542`) and Bring in your sleep (`6801:6587`).
- * The orb, why the permission is needed, three promises, then the allow button (which leads to the
- * iOS prompt) and Not now.
+ * The orb, why the permission is needed, three promises, then Continue, which always goes on to
+ * the iOS prompt (App Review 5.1.1(iv): no way to skip or delay the request from here).
  */
 export function PermissionPrimer() {
   const { t } = useTranslation();
@@ -110,19 +110,9 @@ export function PermissionPrimer() {
           </View>
         </View>
         <View
-          style={{ position: 'absolute', left: 24, right: 24, bottom: insets.bottom + 24, gap: 16 }}
+          style={{ position: 'absolute', left: 24, right: 24, bottom: insets.bottom + 24 }}
         >
-          <AppButton title={t(`${key}.allow`)} onPress={() => answerPrimer(true)} />
-          <Pressable accessibilityRole="button" hitSlop={8} onPress={() => answerPrimer(false)}>
-            <Text
-              style={[
-                Type.body,
-                { fontSize: 14, fontWeight: '600', color: palette.plum, textAlign: 'center' },
-              ]}
-            >
-              {t(`${key}.notNow`)}
-            </Text>
-          </Pressable>
+          <AppButton title={t(`${key}.continue`)} onPress={() => answerPrimer(true)} />
         </View>
       </View>
     </Modal>

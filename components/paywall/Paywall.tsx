@@ -14,7 +14,7 @@ import { KEYBOARD_DISMISS_MODE } from '@/lib/keyboard';
 export type PaywallPlanCard = {
   name: string;
   sub: string;
-  /** Right-hand price, per month ("€4.99/mo"). */
+  /** Right-hand billed amount with its period ("€59.99/year"), the most prominent price. */
   price: string;
   badge?: string | null;
 };
@@ -84,7 +84,12 @@ function PlanCard({
             </Text>
           </View>
         ) : null}
-        <Text style={[Type.bodyStrong, { lineHeight: 19, letterSpacing: 0, color: palette.ink }]}>
+        <Text
+          style={[
+            Type.bodyStrong,
+            { fontSize: 20, lineHeight: 26, letterSpacing: 0, color: palette.ink },
+          ]}
+        >
           {plan.price}
         </Text>
       </View>

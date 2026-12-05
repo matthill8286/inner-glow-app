@@ -26,7 +26,7 @@ const STROKE = 3.6;
 const R = (SIZE - STROKE) / 2;
 const C = 2 * Math.PI * R;
 
-/** The yearly plan's monthly price from the App Store ("€4.99/mo"), or null where it is not available. */
+/** The yearly plan's billed price from the App Store ("€59.99"), or null where it is not available. */
 function useProMonthlyPrice() {
   const [price, setPrice] = useState<string | null>(null);
   useEffect(() => {
@@ -40,8 +40,7 @@ function useProMonthlyPrice() {
       const yearly = (await getDefaultOffering())?.availablePackages.find(
         (p) => p.identifier === PLAN_TO_PACKAGE.yearly,
       );
-      if (live && yearly?.product.pricePerMonthString)
-        setPrice(`${yearly.product.pricePerMonthString}/mo`);
+      if (live && yearly?.product.priceString) setPrice(yearly.product.priceString);
     })().catch(() => {});
     return () => {
       live = false;
