@@ -45,6 +45,7 @@ try {
     'supabase/migrations/20261106_retire_server_trial.sql',
     'supabase/migrations/20261107_journal_reflection.sql',
     'supabase/migrations/20261109_feedback.sql',
+    'supabase/migrations/20261206_chat_histories_unique_conversation.sql',
     'tests/submission.sql',
     'tests/sleep-stages.sql',
     'tests/mood-factors.sql',
@@ -55,6 +56,7 @@ try {
     'tests/practices.sql',
     'tests/journal-reflection.sql',
     'tests/feedback.sql',
+    'tests/chat-histories.sql',
   ];
   for (const file of files)
     run(
@@ -62,7 +64,7 @@ try {
       readFileSync(file, 'utf8'),
     );
   console.log(
-    'Database regressions passed: trial abuse, billing snapshots, cancellation, sandbox isolation, blocking, reports, account deletion, sleep stage ownership, optional mood energy and stress, the assessment answers, the profile setup, the Glow AI free quota and summaries, active sessions, practices, journal reflections, and feedback.',
+    'Database regressions passed: trial abuse, billing snapshots, cancellation, sandbox isolation, blocking, reports, account deletion, sleep stage ownership, optional mood energy and stress, the assessment answers, the profile setup, the Glow AI free quota and summaries, active sessions, practices, journal reflections, feedback, and saving a Glow AI conversation.',
   );
 } catch (error) {
   console.error(error.message);
